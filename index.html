@@ -576,7 +576,6 @@ const app=document.getElementById("app");
 
 let atual=0;
 let respostas=Array(questoes.length).fill(null);
-}
 
 function mostrarInicio(){
   app.className="tela-inicial";
@@ -1068,7 +1067,7 @@ function mostrarResultado(){
         Confira abaixo a correção comentada de cada questão.
       </p>
 
-      <button class="refazer" onclick="refazer()"><div class="botoes-resultado">
+     <div class="botoes-resultado">
   <button class="refazer" onclick="refazer()">
     Refazer exercício
   </button>
@@ -1084,20 +1083,19 @@ function mostrarResultado(){
     </section>
   `;
 }
-
 function refazer(){
   atual=0;
   respostas=Array(questoes.length).fill(null);
   mostrarQuestao();
   window.scrollTo(0,0);
 }
-    function voltarResumo(){
+
+function voltarResumo(){
   atual=0;
   respostas=Array(questoes.length).fill(null);
   mostrarInicio();
   window.scrollTo(0,0);
+}
 
 mostrarInicio();
 </script>
-</body>
-</html>
