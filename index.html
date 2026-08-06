@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Escala — Resumo e Simulado ENEM</title>
+
+<style>
+:root{
+  --azul:#176b87;
+  --azul-escuro:#153d4c;
+  --azul-claro:#e8f4f5;
+  --amarelo:#f0c75e;
+  --fundo:#f5f4ee;
+  --cinza:#607177;
+  --borda:#d9e3e3;
+  --verde:#25865f;
+  --vermelho:#c85149;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  color:var(--azul-escuro);
+  background:var(--fundo);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+button{
+  font:inherit;
+}
+
+#app{
+  min-height:100vh;
+}
+
+.tela-inicial{
+  min-height:100vh;
+  padding:25px;
+  background:
+    radial-gradient(circle at 10% 10%,#cde6e5,transparent 25%),
+    radial-gradient(circle at 90% 90%,#f5dfa6,transparent 25%),
+    var(--fundo);
+}
+
+.conteudo{
+  width:min(900px,100%);
+  margin:auto;
+}
+
+.apresentacao{
+  padding:50px 30px;
+  text-align:center;
+  background:white;
+  border:1px solid var(--borda);
+  border-radius:28px;
+  box-shadow:0 20px 60px rgba(21,61,76,.12);
+}
+
+.icone-mapa{
+  width:75px;
+  height:75px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 20px;
+  color:var(--azul);
+  background:var(--azul-claro);
+  border-radius:22px;
+  font-size:38px;
+}
+
+.categoria{
+  margin:0 0 12px;
+  color:var(--azul);
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1,h2{
+  font-family:Georgia,serif;
+}
+
+h1{
+  margin:0;
+  font-size:clamp(45px,8vw,75px);
+  font-weight:normal;
+}
+
+.descricao{
+  max-width:650px;
+  margin:22px auto 30px;
+  color:var(--cinza);
+  font-size:18px;
+  line-height:1.6;
+}
+
+.dados{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.dados span{
+  padding:10px 15px;
+  background:#eef5f4;
+  border-radius:50px;
+  font-size:14px;
+}
+
+.botao{
+  padding:15px 23px;
+  color:white;
+  background:var(--azul);
+  border:0;
+  border-radius:13px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(23,107,135,.22);
+}
+
+.botao:hover{
+  background:#10566e;
+}
+
+.botao:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.resumo{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:25px;
+}
+
+.bloco{
+  padding:25px;
+  background:white;
+  border:1px solid var(--borda);
+  border-radius:18px;
+}
+
+.bloco h2{
+  margin:0 0 13px;
+  font-size:22px;
+}
+
+.bloco p,
+.bloco li{
+  color:#506268;
+  line-height:1.65;
+}
+
+.formula{
+  padding:15px;
+  text-align:center;
+  color:var(--azul-escuro);
+  background:var(--azul-claro);
+  border-radius:12px;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.destaque{
+  border-left:5px solid var(--amarelo);
+}
+
+.iniciar{
+  margin:25px 0;
+  padding:35px 25px;
+  text-align:center;
+  background:var(--azul-escuro);
+  border-radius:22px;
+}
+
+.iniciar h2{
+  margin:0 0 10px;
+  color:white;
+  font-size:28px;
+}
+
+.iniciar p{
+  margin:0 0 20px;
+  color:#d6e5e8;
+}
+
+.quiz{
+  min-height:100vh;
+  padding:25px;
+}
+
+.cabecalho,
+.progresso,
+.questao{
+  width:min(900px,100%);
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.cabecalho{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.marca{
+  font-family:Georgia,serif;
+  font-size:21px;
+  font-weight:bold;
+}
+
+.marca span{
+  color:var(--azul);
+}
+
+.contador{
+  color:var(--cinza);
+  font-size:14px;
+  font-weight:bold;
+}
+
+.progresso{
+  height:7px;
+  margin-bottom:30px;
+  overflow:hidden;
+  background:#d7e1e2;
+  border-radius:20px;
+}
+
+.barra{
+  height:100%;
+  background:linear-gradient(90deg,var(--azul),var(--amarelo));
+  transition:.3s;
+}
+
+.questao{
+  padding:clamp(25px,5vw,50px);
+  background:white;
+  border:1px solid var(--borda);
+  border-radius:25px;
+  box-shadow:0 18px 55px rgba(21,61,76,.1);
+}
+
+.questao h1{
+  margin-bottom:28px;
+  font-family:Georgia,serif;
+  font-size:clamp(23px,4vw,35px);
+  line-height:1.3;
+}
+
+.alternativas{
+  display:grid;
+  gap:12px;
+}
+
+.alternativa{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:14px 17px;
+  color:#344d55;
+  text-align:left;
+  background:#fbfcfb;
+  border:1px solid var(--borda);
+  border-radius:14px;
+  cursor:pointer;
+}
+
+.alternativa:hover{
+  border-color:#75aeba;
+  background:#f0f8f8;
+}
+
+.alternativa.selecionada{
+  border-color:var(--azul);
+  background:var(--azul-claro);
+  box-shadow:0 0 0 2px rgba(23,107,135,.1);
+}
+
+.letra{
+  min-width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  color:var(--azul);
+  border:1px solid #bfd2d5;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.selecionada .letra{
+  color:white;
+  background:var(--azul);
+  border-color:var(--azul);
+}
+
+.acoes{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-top:28px;
+}
+
+.anterior{
+  padding:12px 0;
+  color:var(--azul);
+  background:transparent;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.anterior:disabled{
+  opacity:.3;
+  cursor:not-allowed;
+}
+
+.resultado{
+  min-height:100vh;
+  padding:40px 20px;
+}
+
+.cartao-resultado{
+  width:min(760px,100%);
+  margin:0 auto 25px;
+  padding:40px 25px;
+  text-align:center;
+  background:white;
+  border-radius:25px;
+  box-shadow:0 18px 55px rgba(21,61,76,.1);
+}
+
+.pontuacao{
+  width:130px;
+  height:130px;
+  display:grid;
+  place-content:center;
+  margin:20px auto;
+  background:var(--azul-claro);
+  border:10px solid var(--amarelo);
+  border-radius:50%;
+}
+
+.pontuacao strong{
+  font-family:Georgia,serif;
+  font-size:48px;
+  line-height:1;
+}
+
+.pontuacao span{
+  color:var(--cinza);
+  font-weight:bold;
+}
+
+.cartao-resultado h1{
+  font-size:31px;
+}
+
+.cartao-resultado p{
+  color:var(--cinza);
+  line-height:1.6;
+}
+
+.refazer{
+  padding:14px 20px;
+  color:var(--azul);
+  background:var(--azul-claro);
+  border:0;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.correcoes{
+  width:min(760px,100%);
+  display:grid;
+  gap:15px;
+  margin:auto;
+}
+
+.correcao{
+  padding:23px;
+  background:white;
+  border:1px solid var(--borda);
+  border-radius:18px;
+}
+
+.correcao.correta{
+  border-left:6px solid var(--verde);
+}
+
+.correcao.errada{
+  border-left:6px solid var(--vermelho);
+}
+
+.titulo-correcao{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.icone{
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:var(--verde);
+  border-radius:50%;
+  font-weight:bold;
+}
+
+.errada .icone{
+  background:var(--vermelho);
+}
+
+.titulo-correcao h2{
+  margin:0;
+  font-family:Arial,sans-serif;
+  font-size:18px;
+}
+
+.correcao p{
+  color:#455a60;
+  line-height:1.6;
+}
+
+.explicacao{
+  padding:12px 14px;
+  background:#f1f6f5;
+  border-radius:10px;
+}
+
+@media(max-width:650px){
+  .tela-inicial,
+  .quiz{
+    padding:15px;
+  }
+
+  .apresentacao{
+    padding:40px 20px;
+  }
+
+  .resumo{
+    grid-template-columns:1fr;
+  }
+
+  .alternativa{
+    align-items:flex-start;
+    padding:13px;
+  }
+
+  .questao{
+    border-radius:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main id="app"></main>
+
+<script>
+const questoes=[
+  {
+    pergunta:"Em um mapa de escala 1:50.000, a distância entre dois pontos é de 4 centímetros. Qual é a distância real entre esses pontos?",
+    alternativas:[
+      "500 metros",
+      "1 quilômetro",
+      "2 quilômetros",
+      "4 quilômetros",
+      "20 quilômetros"
+    ],
+    correta:2,
+    explicacao:"4 × 50.000 = 200.000 centímetros. Como 100.000 centímetros equivalem a 1 quilômetro, a distância real é de 2 quilômetros."
+  },
+  {
+    pergunta:"Duas cidades estão separadas por uma distância real de 18 quilômetros. Em um mapa de escala 1:300.000, qual será a distância entre elas?",
+    alternativas:[
+      "3 centímetros",
+      "5 centímetros",
+      "6 centímetros",
+      "9 centímetros",
+      "18 centímetros"
+    ],
+    correta:2,
+    explicacao:"18 quilômetros correspondem a 1.800.000 centímetros. Dividindo 1.800.000 por 300.000, encontramos 6 centímetros."
+  },
+  {
+    pergunta:"Em determinado mapa, uma distância de 7,5 centímetros representa uma distância real de 15 quilômetros. Qual é a escala utilizada?",
+    alternativas:[
+      "1:20.000",
+      "1:100.000",
+      "1:200.000",
+      "1:500.000",
+      "1:2.000.000"
+    ],
+    correta:2,
+    explicacao:"15 quilômetros correspondem a 1.500.000 centímetros. Dividindo 1.500.000 por 7,5, encontramos 200.000. Portanto, a escala é 1:200.000."
+  },
+  {
+    pergunta:"Uma maquete foi construída na escala 1:100. Nela, um edifício apresenta 25 centímetros de altura. Qual é a altura real do edifício?",
+    alternativas:[
+      "2,5 metros",
+      "10 metros",
+      "20 metros",
+      "25 metros",
+      "100 metros"
+    ],
+    correta:3,
+    explicacao:"25 × 100 = 2.500 centímetros. Dividindo por 100, encontramos 25 metros."
+  },
+  {
+    pergunta:"Um desenho técnico utiliza a escala 5:1. Essa escala indica que",
+    alternativas:[
+      "o objeto real é cinco vezes maior que o desenho.",
+      "o desenho é cinco vezes maior que o objeto real.",
+      "o desenho e o objeto possuem o mesmo tamanho.",
+      "cada centímetro representa cinco metros.",
+      "o objeto foi reduzido pela metade."
+    ],
+    correta:1,
+    explicacao:"Na escala 5:1, cinco unidades no desenho representam uma unidade real. Portanto, trata-se de uma ampliação de cinco vezes."
+  },
+  {
+    pergunta:"Um mapa na escala 1:100.000 foi ampliado para 200% do seu tamanho original. Considerando que todas as dimensões foram duplicadas, qual será a nova escala?",
+    alternativas:[
+      "1:25.000",
+      "1:50.000",
+      "1:100.000",
+      "1:200.000",
+      "1:400.000"
+    ],
+    correta:1,
+    explicacao:"Quando as dimensões do mapa dobram, o denominador da escala é dividido por 2. Assim, 100.000 ÷ 2 = 50.000."
+  },
+  {
+    pergunta:"Em um mapa de escala 1:250.000, uma estrada mede 8 centímetros. Um veículo percorre essa estrada a 60 km/h. Quanto tempo ele levará para completar o percurso?",
+    alternativas:[
+      "10 minutos",
+      "20 minutos",
+      "30 minutos",
+      "40 minutos",
+      "60 minutos"
+    ],
+    correta:1,
+    explicacao:"8 × 250.000 = 2.000.000 centímetros, equivalentes a 20 quilômetros. A 60 km/h, o veículo percorre 20 quilômetros em 20 minutos."
+  }
+];
+
+const letras=["A","B","C","D","E"];
+const app=document.getElementById("app");
+
+let atual=0;
+let respostas=Array(questoes.length).fill(null);
+
+function mostrarInicio(){
+  app.className="tela-inicial";
+
+  app.innerHTML=`
+    <div class="conteudo">
+      <section class="apresentacao">
+        <div class="icone-mapa">🗺️</div>
+
+        <p class="categoria">Matemática e Geografia • ENEM</p>
+
+        <h1>Escala</h1>
+
+        <p class="descricao">
+          Aprenda como calcular distâncias em mapas, plantas,
+          maquetes e desenhos antes de testar seus conhecimentos.
+        </p>
+
+        <div class="dados">
+          <span><b>Resumo</b> completo</span>
+          <span><b>7</b> questões</span>
+          <span><b>Correção</b> comentada</span>
+        </div>
+      </section>
+
+      <section class="resumo">
+        <article class="bloco">
+          <h2>O que é escala?</h2>
+
+          <p>
+            Escala é a relação entre uma medida representada
+            em um mapa, desenho ou maquete e a medida real.
+          </p>
+
+          <div class="formula">E = d ÷ D</div>
+
+          <p>
+            <b>d</b> é a medida no desenho e <b>D</b> é a
+            medida correspondente na realidade.
+          </p>
+        </article>
+
+        <article class="bloco destaque">
+          <h2>Escala numérica</h2>
+
+          <p>
+            Uma escala <b>1:100.000</b> significa que
+            1 centímetro no mapa representa 100.000
+            centímetros na realidade.
+          </p>
+
+          <p>
+            Como 100.000 centímetros equivalem a 1 quilômetro,
+            1 cm no mapa representa 1 km real.
+          </p>
+        </article>
+
+        <article class="bloco">
+          <h2>Fórmulas</h2>
+
+          <ul>
+            <li>Distância real: <b>D = d × n</b></li>
+            <li>Distância no mapa: <b>d = D ÷ n</b></li>
+            <li>Denominador da escala: <b>n = D ÷ d</b></li>
+          </ul>
+
+          <p>
+            Todas as medidas devem estar na mesma unidade
+            antes da realização do cálculo.
+          </p>
+        </article>
+
+        <article class="bloco">
+          <h2>Conversões</h2>
+
+          <ul>
+            <li>1 metro = 100 centímetros</li>
+            <li>1 quilômetro = 1.000 metros</li>
+            <li>1 quilômetro = 100.000 centímetros</li>
+          </ul>
+
+          <p>
+            Quanto menor for o denominador da escala,
+            maior será o nível de detalhes representados.
+          </p>
+        </article>
+      </section>
+
+      <section class="iniciar">
+        <h2>Pronto para o teste?</h2>
+
+        <p>
+          O gabarito e as explicações serão mostrados somente no final.
+        </p>
+
+        <button class="botao" onclick="mostrarQuestao()">
+          Começar as questões →
+        </button>
+      </section>
+    </div>
+  `;
+}
+
+function selecionar(indice){
+  respostas[atual]=indice;
+  mostrarQuestao();
+}
+
+function mostrarQuestao(){
+  const questao=questoes[atual];
+
+  const alternativas=questao.alternativas.map((texto,indice)=>`
+    <button
+      class="alternativa ${respostas[atual]===indice?"selecionada":""}"
+      onclick="selecionar(${indice})"
+    >
+      <span class="letra">${letras[indice]}</span>
+      <span>${texto}</span>
+    </button>
+  `).join("");
+
+  app.className="quiz";
+
+  app.innerHTML=`
+    <header class="cabecalho">
+      <div class="marca"><span>◈</span> Escala ENEM</div>
+      <div class="contador">${atual+1} de ${questoes.length}</div>
+    </header>
+
+    <div class="progresso">
+      <div
+        class="barra"
+        style="width:${((atual+1)/questoes.length)*100}%"
+      ></div>
+    </div>
+
+    <section class="questao">
+      <p class="categoria">Questão ${atual+1}</p>
+
+      <h1>${questao.pergunta}</h1>
+
+      <div class="alternativas">
+        ${alternativas}
+      </div>
+
+      <div class="acoes">
+        <button
+          class="anterior"
+          onclick="voltar()"
+          ${atual===0?"disabled":""}
+        >
+          ← Anterior
+        </button>
+
+        <button
+          class="botao"
+          onclick="avancar()"
+          ${respostas[atual]===null?"disabled":""}
+        >
+          ${atual===questoes.length-1
+            ?"Finalizar e corrigir"
+            :"Próxima →"
+          }
+        </button>
+      </div>
+    </section>
+  `;
+}
+
+function voltar(){
+  if(atual>0){
+    atual--;
+    mostrarQuestao();
+  }
+}
+
+function avancar(){
+  if(respostas[atual]===null)return;
+
+  if(atual<questoes.length-1){
+    atual++;
+    mostrarQuestao();
+  }else{
+    mostrarResultado();
+  }
+}
+
+function mostrarResultado(){
+  const pontos=respostas.reduce((total,resposta,indice)=>{
+    return total+(resposta===questoes[indice].correta?1:0);
+  },0);
+
+  let mensagem="Revise o resumo e tente novamente.";
+
+  if(pontos===7){
+    mensagem="Excelente! Você dominou o conteúdo.";
+  }else if(pontos>=5){
+    mensagem="Muito bem! Revise somente os seus erros.";
+  }else if(pontos>=3){
+    mensagem="Bom começo! Continue praticando.";
+  }
+
+  const correcoes=questoes.map((questao,indice)=>{
+    const acertou=respostas[indice]===questao.correta;
+
+    return`
+      <article class="correcao ${acertou?"correta":"errada"}">
+        <div class="titulo-correcao">
+          <span class="icone">${acertou?"✓":"×"}</span>
+          <h2>Questão ${indice+1}</h2>
+        </div>
+
+        <p>
+          <strong>
+            ${acertou
+              ?"Você acertou!"
+              :"Sua resposta: "+letras[respostas[indice]]
+            }
+          </strong>
+        </p>
+
+        <p>
+          <strong>
+            Resposta correta: ${letras[questao.correta]}
+          </strong>
+          — ${questao.alternativas[questao.correta]}
+        </p>
+
+        <p class="explicacao">
+          ${questao.explicacao}
+        </p>
+      </article>
+    `;
+  }).join("");
+
+  app.className="resultado";
+
+  app.innerHTML=`
+    <section class="cartao-resultado">
+      <p class="categoria">Resultado final</p>
+
+      <div class="pontuacao">
+        <strong>${pontos}</strong>
+        <span>/ 7</span>
+      </div>
+
+      <h1>${mensagem}</h1>
+
+      <p>
+        Confira abaixo a correção comentada de cada questão.
+      </p>
+
+      <button class="refazer" onclick="refazer()">
+        Refazer exercício
+      </button>
+    </section>
+
+    <section class="correcoes">
+      ${correcoes}
+    </section>
+  `;
+}
+
+function refazer(){
+  atual=0;
+  respostas=Array(questoes.length).fill(null);
+  mostrarQuestao();
+  window.scrollTo(0,0);
+}
+
+mostrarInicio();
+</script>
+</body>
+</html>
