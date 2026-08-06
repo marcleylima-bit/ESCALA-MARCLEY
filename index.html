@@ -447,7 +447,13 @@ h1{
   background:#f1f6f5;
   border-radius:10px;
 }
-
+.botoes-resultado{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
 @media(max-width:650px){
   .tela-inicial,
   .quiz{
@@ -480,17 +486,17 @@ h1{
 <script>
 const questoes=[
   {
-    pergunta:"Em um mapa de escala 1:50.000, a distância entre dois pontos é de 4 centímetros. Qual é a distância real entre esses pontos?",
-    alternativas:[
-      "500 metros",
-      "1 quilômetro",
-      "2 quilômetros",
-      "4 quilômetros",
-      "20 quilômetros"
-    ],
-    correta:2,
-    explicacao:"4 × 50.000 = 200.000 centímetros. Como 100.000 centímetros equivalem a 1 quilômetro, a distância real é de 2 quilômetros."
-  },
+  pergunta:"Em um mapa de uma reserva ambiental, elaborado na escala 1:80.000, uma trilha mede 6 centímetros. Qual é o comprimento real dessa trilha?",
+  alternativas:[
+    "480 metros",
+    "2,4 quilômetros",
+    "4,8 quilômetros",
+    "8 quilômetros",
+    "48 quilômetros"
+  ],
+  correta:2,
+  explicacao:"A distância real é calculada por D = d × n. Assim, 6 × 80.000 = 480.000 centímetros. Como 100.000 centímetros equivalem a 1 quilômetro, 480.000 centímetros correspondem a 4,8 quilômetros."
+},
   {
     pergunta:"Duas cidades estão separadas por uma distância real de 18 quilômetros. Em um mapa de escala 1:300.000, qual será a distância entre elas?",
     alternativas:[
@@ -570,6 +576,7 @@ const app=document.getElementById("app");
 
 let atual=0;
 let respostas=Array(questoes.length).fill(null);
+}
 
 function mostrarInicio(){
   app.className="tela-inicial";
@@ -1061,9 +1068,15 @@ function mostrarResultado(){
         Confira abaixo a correção comentada de cada questão.
       </p>
 
-      <button class="refazer" onclick="refazer()">
-        Refazer exercício
-      </button>
+      <button class="refazer" onclick="refazer()"><div class="botoes-resultado">
+  <button class="refazer" onclick="refazer()">
+    Refazer exercício
+  </button>
+
+  <button class="botao" onclick="voltarResumo()">
+    Voltar ao resumo
+  </button>
+</div>
     </section>
 
     <section class="correcoes">
@@ -1078,6 +1091,11 @@ function refazer(){
   mostrarQuestao();
   window.scrollTo(0,0);
 }
+    function voltarResumo(){
+  atual=0;
+  respostas=Array(questoes.length).fill(null);
+  mostrarInicio();
+  window.scrollTo(0,0);
 
 mostrarInicio();
 </script>
